@@ -40,7 +40,7 @@
  HX711 scale1, scale2, scale3;     // สร้างอ็อบเจกต์โหลดเซลล์ 3 ตัว
  
  // ค่าตัวคูณสำหรับแปลงค่าดิบเป็นหน่วยน้ำหนัก (Calibration Factors)
- // ค่านี้ต้องได้จากการทดสอบชั่งน้ำหนักจริง
+ // ค่านี้ต้องได้จากการทดสอบชั่งน้ำหนักจริง (ต้องทำการ calibrat ใหม่ทุกครั้งหากมีการปรับแต่งรถหรือเปลี่ยนอะไหล่)
  float scale1_factor = -46.2;
  float scale2_factor = -47.7;
  float scale3_factor = -43;
@@ -83,9 +83,9 @@
  
    // รีเซ็ตค่าน้ำหนักเป็น 0 (Tare)
    Serial.println("System starting... Taring sensors.");
-   scale1.tare(20); 
-   scale2.tare(20);
-   scale3.tare(20);
+   scale1.tare(50); 
+   scale2.tare(50);
+   scale3.tare(50);
  
    // --- ตั้งค่าจอแสดงผล ---
    display.setBrightness(0x0f); // ความสว่างสูงสุด
@@ -99,10 +99,10 @@
    
    // --- ส่วนที่ 1: อ่านและประมวลผลน้ำหนัก ---
    
-   // อ่านค่าเฉลี่ย 5 ครั้งจากแต่ละตัว (ลดจำนวนครั้งลงเพื่อให้ปุ่มกดตอบสนองไวขึ้น)
-   float w1 = scale1.get_units(5);
-   float w2 = scale2.get_units(5);
-   float w3 = scale3.get_units(5);
+   // อ่านค่าเฉลี่ย 20 ครั้งจากแต่ละตัว
+   float w1 = scale1.get_units(20);
+   float w2 = scale2.get_units(20);
+   float w3 = scale3.get_units(20);
  
    // รวมน้ำหนักจากทั้ง 3 จุด (หน่วยกรัม)
    float total_grams = w1 + w2 + w3;
@@ -174,4 +174,5 @@
  
    // หน่วงเวลาเล็กน้อยเพื่อให้ระบบเสถียร
    delay(50);
+
  }
