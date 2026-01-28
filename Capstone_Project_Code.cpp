@@ -41,9 +41,9 @@
  
  // ค่าตัวคูณสำหรับแปลงค่าดิบเป็นหน่วยน้ำหนัก (Calibration Factors)
  // ค่านี้ต้องได้จากการทดสอบชั่งน้ำหนักจริง (ต้องทำการ calibrat ใหม่ทุกครั้งหากมีการปรับแต่งรถหรือเปลี่ยนอะไหล่)
- float scale1_factor = -46.2;
- float scale2_factor = -47.7;
- float scale3_factor = -43;
+ float scale1_factor = -48;
+ float scale2_factor = -48;
+ float scale3_factor = -40;
  
  // =============================================================
  // 3. ฟังก์ชันตั้งค่าเริ่มต้น (Setup)
@@ -83,9 +83,9 @@
  
    // รีเซ็ตค่าน้ำหนักเป็น 0 (Tare)
    Serial.println("System starting... Taring sensors.");
-   scale1.tare(50); 
-   scale2.tare(50);
-   scale3.tare(50);
+   scale1.tare(20); 
+   scale2.tare(20);
+   scale3.tare(20);
  
    // --- ตั้งค่าจอแสดงผล ---
    display.setBrightness(0x0f); // ความสว่างสูงสุด
@@ -99,10 +99,10 @@
    
    // --- ส่วนที่ 1: อ่านและประมวลผลน้ำหนัก ---
    
-   // อ่านค่าเฉลี่ย 20 ครั้งจากแต่ละตัว
-   float w1 = scale1.get_units(20);
-   float w2 = scale2.get_units(20);
-   float w3 = scale3.get_units(20);
+   // อ่านค่าเฉลี่ย 10 ครั้งจากแต่ละตัว
+   float w1 = scale1.get_units(10);
+   float w2 = scale2.get_units(10);
+   float w3 = scale3.get_units(10);
  
    // รวมน้ำหนักจากทั้ง 3 จุด (หน่วยกรัม)
    float total_grams = w1 + w2 + w3;
